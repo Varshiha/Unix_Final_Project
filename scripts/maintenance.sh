@@ -90,7 +90,7 @@ upgrade_all_packages() {
 upgrade_selected_package() {
 	echo "==== UPGRADE SELECTED PACKAGE ===="
 	echo
-	check_disk_page
+	check_disk_space
 	echo
 	echo "Refreshing package information..."
 	if apt update; then
@@ -126,7 +126,7 @@ upgrade_selected_package() {
 while true
 do
 	clear
-	echo "==== MAIN MENU ===="
+	echo "==== MAINTENANCE MENU ===="
 	echo "1. Check disk space"
 	echo "2. Clean package cache"
 	echo "3. Check available software updates"
