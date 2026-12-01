@@ -1,0 +1,34 @@
+================================
+PC-REBIRTH SECURITY CHECK
+================================
+
+===== USER ACCOUNTS =====
+PASS: Administrator exists.
+PASS: Technician exists.
+PASS: Customer exists.
+
+===== GROUP MEMBERSHIP =====
+PASS: Technician group exists.
+PASS: Technician membership is correct.
+PASS: Customer has no sudo membership.
+
+===== ADMINISTRATIVE PRIVILEGES =====
+PASS: Administrator has sudo authorization.
+PASS: Technician has no sudo authorization.
+PASS: Customer has no sudo authorization.
+
+===== DIRECTORY PERMISSIONS =====
+PASS: Scripts ownership is correct.
+PASS: Scripts permissions are correct.
+PASS: Reports ownership is correct.
+PASS: Reports permissions are correct.
+
+===== DEPLOYED SCRIPTS =====
+FAIL: maintenance.sh has permissions 700.
+FAIL: health_check.sh has permissions 750.
+FAIL: security.sh has permissions 700.
+
+===== FINAL RESULT =====
+SECURITY CHECKS FAILED: 3
+===== END OF SECURITY CHECK =====
+=================================
