@@ -100,17 +100,6 @@ else
 fi
 
 
-
-
-# check "Scripts ownership is root:Technicians." \ "$([ "$(stat -c '%U:%G' /opt/pc-rebirth/scripts 2>/dev/null)" = "root:Technicians" ] && echo true || echo false)"
-
-# check "Scripts permissions are 750." \ "$([ "$(stat -c '%a' /opt/pc-rebirth/scripts 2>/dev/null)" = "750" ] && echo true || echo false)"
-
-# check "Reports ownership is root:Technicians." \ "$([ "$(stat -c '%U:%G' /opt/pc-rebirth/reports 2>/dev/null)" = "root:Technicians" ] && echo true || echo false)"
-
-# check "Reports permissions are 2770." \ "$([ "$(stat -c '%a' /opt/pc-rebirth/reports 2>/dev/null)" = "2770" ] && echo true || echo false)"
-
-
 # DEPLOYED SCRIPTS
 echo ""
 echo "===== DEPLOYED SCRIPTS ====="
