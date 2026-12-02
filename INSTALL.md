@@ -1,4 +1,3 @@
-These are the steps to install MX Linux.
 ## 1. Basic System Setup
 ### 1.1 Downloading MX Linux
 
@@ -46,10 +45,7 @@ These are the steps to install MX Linux.
 14. Restart the virtual machine.
 15. Log in using the personal user account.
 
-### 1.4 Verifying the Installation
-Open the terminal and execute the following commands.
-
-### 1.5 Cloning the GitHub Repository
+### 1.4 Cloning the GitHub Repository
 **Verify that Git is installed:**
 ```bash
 git --version
@@ -86,113 +82,77 @@ The repository contains the Bash scripts, technical comparisons, documentation a
 The system is now ready for user account creation,
 security configuration and script deployment.
 ## User and Security Script Setup
-
-## User and Security Script Setup
-
-
 ### Prerequisites
 - MX Linux installed
 - Project repository cloned
 - Root access
 
-
 ### 1. Switch to the Root Account
-
 
 ```bash
 su
 ```
-
-
 Verify that the current user is root:
-
 
 ```bash
 whoami
 ```
-
-
 ### 2. Create User Accounts
 
-
 Create the three accounts required for PC REBIRTH.
-
 
 ```bash
 adduser administrator
 adduser technician
 adduser customer
 ```
-
-
 Choose a secure password for each account.
 The additional personal information fields can be left empty.
 
-
 ### 3. Create the Technicians Group
-
-
 ```bash
 groupadd Technicians
 ```
 
-
 ### 4. Configure Group Memberships
-
-
 Assign the technician to the Technicians group and
 the administrator to the sudo group.
-
 
 ```bash
 usermod -aG Technicians technician
 usermod -aG sudo administrator
 ```
-
-
 MX Linux may automatically assign new users to the
 sudo group. If technician and customer belong to
 this group, remove them:
-
 
 ```bash
 gpasswd -d technician sudo
 gpasswd -d customer sudo
 ```
-
-
 Verify the group memberships:
-
-
 ```bash
 id administrator
 id technician
 id customer
 getent group Technicians
 ```
-
-
 ### 5. Verify Administrative Privileges
-
 
 ```bash
 sudo -l -U administrator
 sudo -l -U technician
 sudo -l -U customer
 ```
-
-
 The administrator should have full sudo authorization.
 The technician and customer should not have full
 administrative privileges.
 
-
 MX Linux may grant limited default authorization
 for screen brightness adjustment.
-
+The security script verifies that the technician and customer cannot execute any of the three projects scripts using sudo. Other sudo authorization must be verified manually.
 
 ### 6. Create the Protected Directories
-
 
 ```bash
 mkdir -p /opt/pc-rebirth/scripts/
@@ -369,20 +329,7 @@ The expected final result is:
 
 
 ALL SECURITY CHECKS PASSED
-
-
-### 13. Additional Documentation
-
-
-For more information about user management, security
-configuration and script implementation, refer to:
-
-
-- [Security Documentation](documentation/security.md)
-- [Security Comparison](comparison/security.md)
-- [Security Screenshots](screenshots/security/)
-
-
+Return to the your personal user account before continuing to the monitoring setup.
 
 ## Health and Monitor Script  Setup 
 
@@ -398,7 +345,6 @@ ps
 top 
 systemctl
 ```
-
 
 | Command | Package | Purpose |
 |---|---|---|
@@ -465,23 +411,42 @@ Return to regular account:
 exit
 ```
 
-### 5. execute the health_check script
+### 5. Deploy the Health Check Script
 
-From the repository directory:
-
+Navigate to the project repository and switch to root.
 ```bash
-chmod +x scripts/health_check.sh		# give execution permission
-bash -n scripts/health_check .sh 		# check syntax
-./scripts/health_check.sh 				# run the script
+cd ~/Unix_Final_Project
+su
 ```
+Verify the script syntax and copy it into the protected directory.
+```bash
+bash -n scripts/health_check.sh
+cp scripts/health_check.sh /opt/pc-rebirth/scripts/
+```
+Configure ownership and permissions.
+```bash
+chown root:Technicians /opt/pc-rebirth/scripts/health_check.sh
+chmod 750 /opt/pc-rebirth/scripts/health_check.sh
+```
+These permissions allow the technician to execute the
+monitoring script without modifying it.
 
 ### 6. Generate a health report
-
-```bash 
-./scripts/health_check.sh > ~/health_report.txt 2>&1
-ls -lh ~/health_report.txt 		# comfirm the file exists
-less ~/health_report.txt 		# read it (q to exit)
+Switch to the technician account:
+```bash
+su - technician
 ```
+Execute the health check script and save  the report in the protected reports directory:
+```bash
+/opt/pc-rebirth/scripts/health_check.sh /opt/pc-rebirth/reports/health_report.txt
+```
+Verify that the report exists and view its contents:
+```bash
+ls -lh /opt/pc-rebirth/reports/health_report.txt
+less /opt/pc-rebirth/reports/health_report.txt
+```
+
+Return to personal account.
 
 ## Maintenance Script Setup
 ### Prerequisites
@@ -496,11 +461,11 @@ less ~/health_report.txt 		# read it (q to exit)
 ```bash
 cd ~/Unix_Final_Project
 ```
-### 2. Prepare the Mantenance Script
+### 2. Prepare the Maintenance Script
 Make the script executable and verify its syntax.
 
 ```bash
-chmod +x scripts/maitenance.sh
+chmod +x scripts/maintenance.sh
 bash -n scripts/maintenance.sh
 ```
 ### 3. Deploy the Maintenance Script
@@ -511,7 +476,7 @@ sudo cp scripts/maintenance.sh /opt/pc-rebirth/scripts/
 
 Configure ownership and permissions.
 ```bash
-sudo chown root:root /opt/pc-rebirth/scripts/
+sudo chown root:root /opt/pc-rebirth/scripts/maintenance.sh
 sudo chmod 700 /opt/pc-rebirth/scripts/maintenance.sh
 ```
 
@@ -540,3 +505,13 @@ Review available storage and package requirements before proceeding with upgrade
 ### 7. Additional Documents
 In the folder documentation in the project, we have maintenance.md and maintenance_script.md to undertstand the script in more details.
 As well as a screenshots folder to see outputs. 
+
+## Final System Verification
+Once all three scripts have been deployed, switch to the root and verify the complete system configuration.
+```bash
+ls -l /opt/pc-rebirth/scripts/
+/opt/pc-rebirth/scripts/security.sh
+exit
+```
+Expected result
+**ALL SECURITY CHECKS PASSED**
