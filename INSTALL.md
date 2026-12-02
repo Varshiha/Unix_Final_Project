@@ -88,7 +88,104 @@ security configuration and script deployment.
 ## User and Security Script Setup
 REND
 ## Health and Monitor Script  Setup 
-MK
+
+### 1. Required monitoring commands and dependencies 
+
+```bash
+hostname 
+uptime
+date 
+free
+df 
+ps
+top 
+systemctl
+```
+
+
+| Command | Package | Purpose |
+|---|---|---|
+| hostname | hostname | Display's the computer's name |
+| date , df | coreutils | Date/time and disk usage |
+| uptime , free , ps , top | procps | Uptime, memory and process monitoring |
+| systemctl | systemd | Service management (only if the system uses systemd) |
+| cups (service) | cups | Printing service used for the device management demo|
+
+If CUPS is missing, install it as root: 
+
+```bash
+apt install cups
+```
+
+### 2. Identify th service manager
+
+```bash
+ps -p 1 -o com=
+```
+
+-If the output is 'systemd' then use the 'systemctl' commands in section 4.
+-If it shows another init system like 'init' then use the 'service' commands in section 4. 
+
+
+### 3. Manage a test process 
+
+```bash 
+sleep 300 &		# start a harmless background process
+jobs -l			# list it and show its process ID (PID)
+ps -C sleep		# confirm it's running
+kill <PID>		# replace <PID> with the real process PID
+ps -p <PID>		# confirm it no longer appears
+```
+
+Only terminate the test process you created.
+
+### 4. Manage the selected service (CUPS)
+
+Switch to root:
+
+```bash
+su
+```
+With systemd:
+
+```bash
+systemd status cups --no-pager	# check status
+systemd stop cups				# stop (inactice)
+systemd start cups				# start (active)
+```
+
+With another system:
+
+```bash 
+service cups status 
+service cups stop
+sevice cups start 
+```
+
+Return to regular account:
+
+```bash
+exit
+```
+
+### 5. execute the health_check script
+
+From the repository directory:
+
+```bash
+chmod +x scripts/health_check.sh		# give execution permission
+bash -n scripts/health_check .sh 		# check syntax
+./scripts/health_check.sh 				# run the script
+```
+
+### 6. Generate a health report
+
+```bash 
+./scripts/health_check.sh > ~/health_report.txt 2>&1
+ls -lh ~/health_report.txt 		# comfirm the file exists
+less ~/health_report.txt 		# read it (q to exit)
+```
+
 ## Maintenance Script Setup
 ### Prerequisites
 - MX Linux installed
