@@ -55,17 +55,22 @@ echo "===== ADMINISTRATIVE PRIVILEGES ====="
 sudo -l -U administrator &>/dev/null
 check "Administrator has sudo authorization." "$([ $? -eq 0 ] && echo true || echo false)"
 
-if sudo -l -U technician 2>/dev/null | grep -q 'not allowed';
+if ! sudo -l -U technician /opt/pc-rebirth/scripts/maintenance.sh &>/dev/null &&
+   ! sudo -l -U technician /opt/pc-rebirth/scripts/security.sh &>/dev/null &&
+   ! sudo -l -U technician /opt/pc-rebirth/scripts/health_check.sh &>/dev/null;
 then
-	check "Technician has no sudo authorization." true
+	check "Technician has no sudo authorization to project scripts." true
 else
-	check "Technician sudo restriction requires manual verification." false
+	check "Technician sudo restriction is incorrect." false
 fi
 
-if sudo -l -U customer 2>/dev/null | grep -q 'not allowed'; then
-	check "Customer has no sudo authorization." true
+if ! sudo -l -U customer /opt/pc-rebirth/scripts/maintenance.sh &>/dev/null &&
+   ! sudo -l -U customer /opt/pc-rebirth/scripts/security.sh &>/dev/null &&
+   ! sudo -l -U cutomer /opt/pc-rebirth/scripts/health_check.sh &>/dev/null;
+then
+	check "Customer has no sudo authorization to project scripts." true
 else
-	check "Customer sudo restriction requires manual verification." false
+	check "Customer sudo restriction is incorrect." false
 fi
 
 # DIRECTORY PERMISSIONS
@@ -104,9 +109,9 @@ fi
 echo ""
 echo "===== DEPLOYED SCRIPTS ====="
 
-check "maintenance.sh has permissions 700." \ "$([ "$(stat -c '%a' /opt/pc-rebirth/scripts/maintenance.sh 2>/dev/null)" = "700" ] && echo true || echo false)"
+check "maintenance.sh has permissions 700." "$([ "$(stat -c '%a' /opt/pc-rebirth/scripts/maintenance.sh 2>/dev/null)" = "700" ] && echo true || echo false)"
 
-check "health_check.sh has permissions 750." \ "$([ "$(stat -c '%a' /opt/pc-rebirth/scripts/health_check.sh 2>/dev/null)" = "750" ] && echo true || echo false)"
+check "health_check.sh has permissions 750." "$([ "$(stat -c '%a' /opt/pc-rebirth/scripts/health_check.sh 2>/dev/null)" = "750" ] && echo true || echo false)"
 
 check "security.sh has permissions 700." "$([ "$(stat -c '%a' /opt/pc-rebirth/scripts/security.sh 2>/dev/null)" = "700" ] && echo true || echo false)"
 
@@ -125,38 +130,3 @@ echo "===== END OF SECURITY CHECK ====="
 echo "================================="
 
 exit "$FAILURES"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
