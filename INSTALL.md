@@ -86,7 +86,304 @@ The repository contains the Bash scripts, technical comparisons, documentation a
 The system is now ready for user account creation,
 security configuration and script deployment.
 ## User and Security Script Setup
-REND
+
+## User and Security Script Setup
+
+
+### Prerequisites
+- MX Linux installed
+- Project repository cloned
+- Root access
+
+
+### 1. Switch to the Root Account
+
+
+```bash
+su
+```
+
+
+Verify that the current user is root:
+
+
+```bash
+whoami
+```
+
+
+### 2. Create User Accounts
+
+
+Create the three accounts required for PC REBIRTH.
+
+
+```bash
+adduser administrator
+adduser technician
+adduser customer
+```
+
+
+Choose a secure password for each account.
+The additional personal information fields can be left empty.
+
+
+### 3. Create the Technicians Group
+
+
+```bash
+groupadd Technicians
+```
+
+
+### 4. Configure Group Memberships
+
+
+Assign the technician to the Technicians group and
+the administrator to the sudo group.
+
+
+```bash
+usermod -aG Technicians technician
+usermod -aG sudo administrator
+```
+
+
+MX Linux may automatically assign new users to the
+sudo group. If technician and customer belong to
+this group, remove them:
+
+
+```bash
+gpasswd -d technician sudo
+gpasswd -d customer sudo
+```
+
+
+Verify the group memberships:
+
+
+```bash
+id administrator
+id technician
+id customer
+getent group Technicians
+```
+
+
+### 5. Verify Administrative Privileges
+
+
+```bash
+sudo -l -U administrator
+sudo -l -U technician
+sudo -l -U customer
+```
+
+
+The administrator should have full sudo authorization.
+The technician and customer should not have full
+administrative privileges.
+
+
+MX Linux may grant limited default authorization
+for screen brightness adjustment.
+
+
+### 6. Create the Protected Directories
+
+
+```bash
+mkdir -p /opt/pc-rebirth/scripts/
+mkdir -p /opt/pc-rebirth/reports/
+```
+
+
+### 7. Configure Directory Ownership
+
+
+```bash
+chown root:root /opt/pc-rebirth/
+chown root:Technicians /opt/pc-rebirth/scripts/
+chown root:Technicians /opt/pc-rebirth/reports/
+```
+
+
+### 8. Configure Directory Permissions
+
+
+```bash
+chmod 755 /opt/pc-rebirth/
+chmod 750 /opt/pc-rebirth/scripts/
+chmod 2770 /opt/pc-rebirth/reports/
+```
+
+
+| Directory | Permission | Purpose |
+|---|---|---|
+| pc-rebirth/ | 755 | Prevent unauthorized modifications |
+| scripts/ | 750 | Allow technicians to access scripts without modifying them |
+| reports/ | 2770 | Allow technicians to create reports and inherit the Technicians group |
+
+
+Verify the directory configuration:
+
+
+```bash
+ls -ld /opt/pc-rebirth/
+ls -ld /opt/pc-rebirth/scripts/
+ls -ld /opt/pc-rebirth/reports/
+```
+
+
+### 9. Deploy the Security Script
+
+
+Navigate to the cloned repository using its absolute
+path. Replace PERSONAL_USER with the personal
+account created during installation.
+
+
+```bash
+cd /home/PERSONAL_USER/Unix_Final_Project
+```
+
+
+Verify the script syntax:
+
+
+```bash
+bash -n scripts/security.sh
+```
+
+
+Copy the security script into the protected directory:
+
+
+```bash
+cp scripts/security.sh /opt/pc-rebirth/scripts/
+```
+
+
+Configure ownership and permissions:
+
+
+```bash
+chown root:root /opt/pc-rebirth/scripts/security.sh
+chmod 700 /opt/pc-rebirth/scripts/security.sh
+```
+
+
+### 10. Verify Technician Access
+
+
+Switch to the technician account:
+
+
+```bash
+su - technician
+```
+
+
+Verify access to the protected directories:
+
+
+```bash
+ls -l /opt/pc-rebirth/scripts/
+touch /opt/pc-rebirth/reports/test.txt
+ls -l /opt/pc-rebirth/reports/
+```
+
+
+Remove the temporary test file:
+
+
+```bash
+rm /opt/pc-rebirth/reports/test.txt
+```
+
+
+Return to root:
+
+
+```bash
+exit
+```
+
+
+### 11. Verify Customer Restrictions
+
+
+Switch to the customer account:
+
+
+```bash
+su - customer
+```
+
+
+Attempt to access the protected directories:
+
+
+```bash
+ls /opt/pc-rebirth/scripts/
+ls /opt/pc-rebirth/reports/
+```
+
+
+Both commands should return Permission denied.
+
+
+Return to root:
+
+
+```bash
+exit
+```
+
+
+### 12. Final Security Verification
+
+
+Complete the Health and Monitor Script Setup and
+Maintenance Script Setup sections before performing
+the final security verification.
+
+
+Once all three scripts have been deployed, execute
+the security verification script as root:
+
+
+```bash
+/opt/pc-rebirth/scripts/security.sh
+```
+
+
+The script verifies user accounts, group memberships,
+administrative privileges, directory ownership,
+directory permissions and deployed script permissions.
+
+
+The expected final result is:
+
+
+ALL SECURITY CHECKS PASSED
+
+
+### 13. Additional Documentation
+
+
+For more information about user management, security
+configuration and script implementation, refer to:
+
+
+- [Security Documentation](documentation/security.md)
+- [Security Comparison](comparison/security.md)
+- [Security Screenshots](screenshots/security/)
+
+
+
 ## Health and Monitor Script  Setup 
 
 ### 1. Required monitoring commands and dependencies 
