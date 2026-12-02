@@ -3,9 +3,9 @@
 #PC REBIRTH - System Monitoring
 #Generates a system health report.
 
-REPORT="opt/Unix_Final_Project/health_report.txt"
-exec >> "$REPORT" 2>&1
+REPORT="${1:-$HOME/Unix_Final_Project/health_report.txt}"
 
+{
 echo "======================================="
 echo "PC REBIRTH HEALTH REPORT"
 echo "======================================="
@@ -30,3 +30,7 @@ echo "==== SERVICE STATUS ===="
 systemctl status cups --no-pager
 echo ""
 echo "==== END OF HEALTH REPORT ===="
+} 2>&1 | tee "$REPORT"
+
+echo ""
+echo "Report saved to $REPORT" 
