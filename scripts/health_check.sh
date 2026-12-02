@@ -2,6 +2,10 @@
 #!/bin/bash
 #PC REBIRTH - System Monitoring
 #Generates a system health report.
+
+REPORT="opt/Unix_Final_Project/health_report.txt"
+exec > "$REPORT" 2>&1
+
 echo "======================================="
 echo "PC REBIRTH HEALTH REPORT"
 echo "======================================="
