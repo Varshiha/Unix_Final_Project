@@ -136,12 +136,97 @@ systemclt start cups
 |systemctl start cups | Starts the service |
 
 
+## 7. Bash health check script
+
+### Objective 
+Automate the monitoring commands into a single scripts.
+
+### Scripts: 'scripts/health_check.sh'
+```bash
+#!/bin/bash
+#PC REBIRTH - System Monitoring
+#Generates a system health report.
+echo "======================================="
+echo "PC REBIRTH HEALTH REPORT"
+echo "======================================="
+echo ""
+echo "==== DATE AND TIME ===="
+date
+echo ""
+echo "==== SYSTEM INFORMATION ===="
+hostname 
+uptime
+echo ""
+echo "==== MEMORY USAGE ===="
+free -h
+echo ""
+echo "==== DISK USAGE ===="
+df -h
+echo ""
+echo "==== RUNNING PROCESSES ===="
+ps aux 
+echo ""
+echo "==== SERVICE STATUS ===="
+systemctl status cups --no-pager
+echo ""
+echo "==== END OF HEALTH REPORT ===="
+```
+
+### Bash concepts
+| Concept | Purpose |
+|---|---|
+| #!/bin/bash | Bash interpreter |
+| echo | Displays section headings |
+
+### Testing commands 
+```bash
+chmod +x scripts/health_check.sh		# give the script execution permission
+./scripts/health_check.sh 				# runs the script
+```
+
+## 8. Report generation and testing
+
+### Objective 
+Save the output of the health_check script to a report file
+
+### Commands 
+```bash
+./scripts/health_check.sh > ~/health_report.txt 2>&1
+ls -lh ~/health_report.txt
+less ~/health_report.txt
+```
+
+### Explanations
+| Syntax | Purpose |
+|---|---|
+| > | Redirects output |
+| 2>&1 | Redirects errors to the same file |
+| ls -lh | List the files in human-readable units |
+| less | Displays a file one page at a time |
 
 
+## 9. Security integration 
 
+### Objective 
+Shows that the monitoring scripts works with the security configuration.
 
+### Command used 
+As root:
+```bash 
+install -o root -g technicians -m 750 scripts/health_check.sh /opt/Unix_Final_Project/scripts/
+```
 
+Then in the technicians account:
+```bash 
+su technicians 
+/opt/Unix_Final_Project/scripts/health_check.sh 
+/opt/Unix_Final_Project/scripts/health_check.sh > /opt/Unix_Final_Project/health_report.txt 2>&1
+ls -l
+```
 
-
-
-
+### Explanations 
+| Part | Purpose |
+|---|---|
+| install | Copies and sets the owner and permissions in one step |
+| -o root -g technicians | Sets the owner to root and the group to techs. |
+| -m 750 | owner can read, write and execute; groups can read and execute; others have no accesss |
