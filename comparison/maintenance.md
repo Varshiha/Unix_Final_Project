@@ -9,13 +9,13 @@ Refurbised computers may have have limited sotrage capacity. Two APT commands we
 	- Disadvantage: Packages may need to be dowloaded again
 	- Storage management : More thoroug cleanup
 2. `apt autoclean`
-	- - Function : Removes cached packages that can no longer be dowloaded
+	- Function : Removes cached packages that can no longer be dowloaded
 	- Advantage : Retains resusable packages files
 	- Disadvantage: May recover less storage space
 	- Storage management : Selective thorough cleanup
 	
 ### Selected Solution: apt clean
-The 'apt clean` command was selected because PC_REBIRTH focuses on refurbished computers that may have limited storage capacity. Unlike `apt autoclean`, which only removes cached packages that can no longer be downloaded, `apt clean` removes all downloaded package files from the cache, maximizing potential storage recovery. We want to prioritize saving storage space over keeping installation files for potential future reuse.
+The `apt clean` command was selected because PC_REBIRTH focuses on refurbished computers that may have limited storage capacity. Unlike `apt autoclean`, which only removes cached packages that can no longer be downloaded, `apt clean` removes all downloaded package files from the cache, maximizing potential storage recovery. We want to prioritize saving storage space over keeping installation files for potential future reuse.
 
 ## 2.Software Upgrade Management
 1. `apt upgrade`
