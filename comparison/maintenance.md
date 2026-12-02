@@ -1,7 +1,7 @@
 # PC-REBIRTH - Maintenance Technical Comparisons
 
 ## 1.Package Cache Management
-Refurbised computers may have have limited sotrage capacity. Two APT coomands were considered for managing cached package files.
+Refurbised computers may have have limited sotrage capacity. Two APT commands were considered for managing cached package files.
 
 1. `apt clean`
 	- Function : Removes all downloaded package files from the cache
@@ -15,8 +15,7 @@ Refurbised computers may have have limited sotrage capacity. Two APT coomands we
 	- Storage management : Selective thorough cleanup
 	
 ### Selected Solution: apt clean
-The 'apt clean` command was selected because PC_REBIRTH focuses on refurbished computers that may have limited storage capacity.
-The administartor can control when cleanup occurs through the maintenance script.
+The 'apt clean` command was selected because PC_REBIRTH focuses on refurbished computers that may have limited storage capacity. Unlike `apt autoclean`, which only removes cached packages that can no longer be downloaded, `apt clean` removes all downloaded package files from the cache, maximizing potential storage recovery. We want to prioritize saving storage space over keeping installation files for potential future reuse.
 
 ## 2.Software Upgrade Management
 1. `apt upgrade`
